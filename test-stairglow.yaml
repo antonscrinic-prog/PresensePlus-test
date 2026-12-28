@@ -6,7 +6,7 @@ esphome:
   project:
     name: StairGlow.test1
     version: 1.0.0
-  friendly_name: StairGlow2
+  friendly_name: StairGlow
   
 esp32:
   variant: esp32
