@@ -9,7 +9,7 @@ esphome:
   friendly_name: StairGlow2
 
 esp32:
-  variant: esp32c6
+  variant: esp32
   framework:
     type: esp-idf
 
@@ -29,3 +29,22 @@ captive_portal:
 
 dashboard_import:
   package_import_url: "github://antonscrinic-prog/PresensePlus-test/test-stairglow.yaml@main"
+
+i2c:
+  - id: i2c_1
+    scl: GPIO23
+    sda: GPIO22
+
+sensor:
+  - platform: aht10
+    id: sensor_aht10_1
+    i2c_id: i2c_1
+    humidity:
+      name: Humidity
+      id: sensor_aht10_1_humidity
+    temperature:
+      name: Temperature
+      id: sensor_aht10_1_temperature
+
+    variant: AHT20
+    update_interval: 1s
