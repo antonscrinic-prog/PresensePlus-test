@@ -5,9 +5,12 @@ esphome:
   name: stairglow
   project:
     name: StairGlow.test1
-    version: 1.0.0
+    version: 1.0.1
   friendly_name: StairGlow
-  
+  on_boot:
+    - then:
+        - output.turn_on: on_board_led
+
 esp32:
   variant: esp32
   framework:
@@ -21,8 +24,16 @@ update:
 logger:
 api:
 http_request:
+  id: http_req
 ota:
   - platform: http_request
+    id: esp_ota
+    http_request_id: http_req
+  - platform: esphome
+
+improv_ble:
+  authorizer: none
+  status_indicator: on_board_led
 
 wifi:
   ssid: !secret wifi_ssid
@@ -40,11 +51,25 @@ sensor:
   - platform: aht10
     id: sensor_aht10_1
     i2c_id: i2c_1
-    temperature:
-      name: Temperature
-      id: sensor_aht10_1_temperature
-
     variant: AHT20
     update_interval: 1s
     humidity:
       name: Humidity
+    temperature:
+      name: Temperature
+
+output:
+  - platform: gpio
+    id: on_board_led
+    pin: GPIO5
+
+switch:
+  - platform: template
+    id: led_switch_5
+    turn_on_action:
+      - output.turn_on: on_board_led
+    turn_off_action:
+      - output.turn_off: on_board_led
+    
+        
+        
