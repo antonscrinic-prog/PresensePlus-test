@@ -5,10 +5,8 @@ esphome:
   name: stairglow
   project:
     name: StairGlow.test1
-    version: 1.0.3
+    version: 1.0.4
   friendly_name: StairGlow
-  on_boot:
-    - switch.turn_on: led_switch
 
 esp32:
   variant: esp32
@@ -52,6 +50,21 @@ output:
     id: output_led
     inverted: true
 
+button:
+  - platform: template
+    id: check_updates_button
+    name: Check for updates
+    on_press:
+      then:
+        - update.check: update_over_http
+
+  - platform: template
+    id: update_button
+    name: Update
+    on_press:
+      then:
+        - update.perform: update_over_http
+
 switch:
   - platform: template
     id: led_switch
@@ -61,4 +74,4 @@ switch:
       - output.turn_on: output_led
     turn_off_action: 
       - output.turn_off: output_led
-        
+
